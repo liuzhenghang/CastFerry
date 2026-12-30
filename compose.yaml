@@ -1,0 +1,32 @@
+services:
+  castferry:
+    build: .
+    image: castferry:local
+    restart: unless-stopped
+    network_mode: host
+    user: "65534:65534"
+    group_add:
+      - "${RENDER_GID:?Set RENDER_GID in .env}"
+    devices:
+      - "${RENDER_DEVICE:-/dev/dri/renderD128}:/dev/dri/renderD128"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    mem_limit: 1200m
+    tmpfs: ["/tmp:size=384m,mode=1777"]
+    volumes: ["preferences:/settings"]
+    environment:
+      LAN: "${LAN:?Set LAN to the server IPv4 address in .env}"
+      LAN_PREFIX: "${LAN_PREFIX:-24}"
+      TV_IP: "${TV_IP:-}"
+      RECEIVER_NAME: "${RECEIVER_NAME:-CastFerry}"
+      LIBVA_DRIVER_NAME: "${LIBVA_DRIVER_NAME:-iHD}"
+      MBPS: "${MBPS:-12}"
+      CODEC: "${CODEC:-h264}"
+      COPY: "${COPY:-yes}"
+    logging:
+      options:
+        max-size: "2m"
+        max-file: "2"
+volumes:
+  preferences:

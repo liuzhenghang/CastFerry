@@ -1,0 +1,36 @@
+# Private configuration and signing
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+local.properties
+options.json
+compose.override.*
+# Build products and local tools
+*.apk
+*.idsig
+*.class
+*.dex
+*.zip
+*.tar*
+*.log
+*.py[cod]
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.venv/
+build/
+dist/
+.idea/
+.vscode/
+.DS_Store
+# Media, recordings and generated playlists
+*.mp4
+*.mkv
+*.ts
+*.m3u
+*.m3u8
